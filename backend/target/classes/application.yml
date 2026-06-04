@@ -1,0 +1,77 @@
+# ============================================
+# DrinkMart API — Application Configuration
+# ============================================
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: drinkmart-api
+
+  # ---- MySQL Datasource ----
+  datasource:
+    url: jdbc:mysql://localhost:3306/drinkmart_db?useSSL=false&serverTimezone=Asia/Kolkata&allowPublicKeyRetrieval=true
+    username: root
+    password: Ashlok@123
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      idle-timeout: 30000
+      connection-timeout: 20000
+      max-lifetime: 1800000
+
+  # ---- JPA / Hibernate ----
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+        jdbc:
+          batch_size: 25
+        order_inserts: true
+        order_updates: true
+
+  # ---- File Upload ----
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  # ---- Static Resources for uploaded images ----
+  web:
+    resources:
+      static-locations: classpath:/static/,file:./uploads/
+
+# ---- JWT Configuration ----
+jwt:
+  secret: ${JWT_SECRET:YTk4ZjJlNjctNGY0Mi00NjE3LWI5MTAtMzU2YTgxZTk0NTdiLWRyaW5rbWFydC1zZWNyZXQta2V5LTIwMjQ=}
+  expiration: 86400000  # 24 hours in milliseconds
+
+# ---- Logging ----
+logging:
+  level:
+    root: INFO
+    com.drinkmart: DEBUG
+    org.springframework.security: INFO
+    org.hibernate.SQL: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# ---- Swagger / OpenAPI ----
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+
+# ---- File Upload Directory ----
+file:
+  upload-dir: ./uploads

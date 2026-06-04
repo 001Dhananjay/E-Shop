@@ -1,0 +1,15 @@
+@import './assets/css/design-system.css';
+@import './assets/css/header.css';
+@import './assets/css/home.css';
+@import './assets/css/footer.css';
+@import './assets/css/pages.css';
+
+:root {
+  font-family: var(--font-body);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  margin: 0;
+}

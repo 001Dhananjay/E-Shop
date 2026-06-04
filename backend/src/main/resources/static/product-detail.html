@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details — DrinkMart</title>
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+<header class="header" id="header">
+    <div class="container header-inner">
+        <a href="index.html" class="logo"><div class="logo-icon">🥤</div><span>DrinkMart</span></a>
+        <nav class="nav-menu" id="navMenu">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="products.html" class="nav-link">Products</a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+        <div class="header-actions"><a href="login.html" class="btn btn-secondary btn-sm">Login</a></div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+</header>
+
+<main class="product-detail">
+    <div class="container">
+        <div class="product-detail-grid" id="productDetail">
+            <div class="product-gallery">
+                <div class="gallery-main"><img id="mainImage" src="https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=600&h=600&fit=crop" alt="Product Image"></div>
+            </div>
+            <div class="product-info">
+                <div class="brand" id="detailBrand">COCA-COLA</div>
+                <h1 id="detailName">Coca-Cola Classic</h1>
+                <div class="stars" style="margin-bottom:var(--space-md)">★★★★<span class="star-empty">★</span> <span style="color:var(--text-muted);font-size:var(--text-sm);margin-left:8px">4.5 (128 reviews)</span></div>
+                <div class="price-block">
+                    <span class="price-current" id="detailPrice">₹36</span>
+                    <span class="price-original" id="detailOriginal">₹40</span>
+                    <span class="price-save">Save 10%</span>
+                </div>
+                <div class="product-meta-grid">
+                    <div class="meta-item"><div class="label">Volume</div><div class="value" id="detailVolume">500ml</div></div>
+                    <div class="meta-item"><div class="label">Flavor</div><div class="value" id="detailFlavor">Original</div></div>
+                    <div class="meta-item"><div class="label">Category</div><div class="value" id="detailCategory">Cold Drinks</div></div>
+                    <div class="meta-item"><div class="label">Availability</div><div class="value"><span class="badge badge-success">In Stock</span></div></div>
+                </div>
+                <div class="product-description">
+                    <h3>Description</h3>
+                    <p id="detailDescription">The classic taste of Coca-Cola in a 500ml bottle. Enjoy the original refreshing taste that has been loved by millions worldwide for over 130 years.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; 2026 DrinkMart. All rights reserved.</p></div></div></footer>
+<script src="js/app.js"></script>
+</body>
+</html>

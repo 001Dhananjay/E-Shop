@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse DrinkMart's complete product catalog. Cold drinks, chocolates, biscuits, snacks, and dairy products.">
+    <title>Products — DrinkMart</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥤</text></svg>">
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+<header class="header" id="header">
+    <div class="container header-inner">
+        <a href="index.html" class="logo"><div class="logo-icon">🥤</div><span>DrinkMart</span></a>
+        <div class="search-bar"><i class="fas fa-search search-icon"></i><input type="text" id="searchInput" placeholder="Search products..." aria-label="Search"></div>
+        <nav class="nav-menu" id="navMenu">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="products.html" class="nav-link active">Products</a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+        <div class="header-actions"><a href="login.html" class="btn btn-secondary btn-sm">Login</a></div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+</header>
+
+<main>
+    <div class="page-header"><div class="container"><h1>All Products</h1><p>Explore our complete product catalog</p></div></div>
+    <div class="container">
+        <div class="filter-bar">
+            <div class="filter-chips">
+                <button class="chip active" data-category="all">All</button>
+                <button class="chip" data-category="cold-drinks">🥤 Cold Drinks</button>
+                <button class="chip" data-category="chocolate">🍫 Chocolate</button>
+                <button class="chip" data-category="biscuits">🍪 Biscuits</button>
+                <button class="chip" data-category="snacks">🍿 Snacks</button>
+                <button class="chip" data-category="dairy">🥛 Dairy</button>
+                <button class="chip" data-category="pan">🍃 Pan</button>
+            </div>
+            <select class="sort-select" id="sortSelect">
+                <option value="newest">Newest First</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="rating">Top Rated</option>
+            </select>
+        </div>
+        <div class="products-grid" id="allProducts"></div>
+    </div>
+</main>
+
+<footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; 2026 DrinkMart. All rights reserved.</p></div></div></footer>
+
+<script src="js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    renderProducts('allProducts', sampleProducts);
+    document.querySelectorAll('.chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+            document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+            const cat = chip.dataset.category;
+            const filtered = cat === 'all' ? sampleProducts : sampleProducts.filter(p => p.categoryName.toLowerCase().replace(/\s+/g, '-') === cat);
+            renderProducts('allProducts', filtered);
+        });
+    });
+});
+</script>
+</body>
+</html>

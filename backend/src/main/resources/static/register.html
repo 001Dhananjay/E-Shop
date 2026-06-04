@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — DrinkMart</title>
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+<div class="auth-page">
+    <div class="auth-card glass-card">
+        <div style="text-align:center;margin-bottom:var(--space-xl)"><a href="index.html" class="logo" style="justify-content:center"><div class="logo-icon">🥤</div><span>DrinkMart</span></a></div>
+        <h1>Create Account</h1>
+        <p class="subtitle">Join DrinkMart today</p>
+        <form id="registerForm">
+            <div class="form-group"><label class="form-label" for="regUsername">Username</label><input class="form-input" type="text" id="regUsername" placeholder="Choose a username" required minlength="3"></div>
+            <div class="form-group"><label class="form-label" for="regEmail">Email</label><input class="form-input" type="email" id="regEmail" placeholder="Enter your email" required></div>
+            <div class="form-group"><label class="form-label" for="regPassword">Password</label><input class="form-input" type="password" id="regPassword" placeholder="Create a password" required minlength="6"></div>
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%">Create Account</button>
+        </form>
+        <p class="auth-footer">Already have an account? <a href="login.html">Sign in</a></p>
+    </div>
+</div>
+<script src="js/app.js"></script>
+<script>
+document.getElementById('registerForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type=submit]');
+    btn.textContent = 'Creating account...';
+    try {
+        const data = await fetchAPI('/auth/register', {
+            method: 'POST',
+            body: JSON.stringify({ username: document.getElementById('regUsername').value, email: document.getElementById('regEmail').value, password: document.getElementById('regPassword').value })
+        });
+        if (data.data && data.data.token) { localStorage.setItem('drinkmart_token', data.data.token); localStorage.setItem('drinkmart_user', JSON.stringify(data.data)); window.location.href = 'index.html'; }
+    } catch (err) { btn.textContent = 'Create Account'; alert(err.message || 'Registration failed'); }
+});
+</script>
+</body>
+</html>

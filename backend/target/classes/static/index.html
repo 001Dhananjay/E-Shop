@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DrinkMart — Premium Cold Drinks & Snacks Store. Browse our wide selection of cold drinks, chocolates, biscuits, dairy products, and snacks.">
+    <title>DrinkMart — Cold Drinks & Snacks Store</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥤</text></svg>">
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="header" id="header">
+    <div class="container header-inner">
+        <a href="index.html" class="logo">
+            <div class="logo-icon">🥤</div>
+            <span>DrinkMart</span>
+        </a>
+
+        <div class="search-bar">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="searchInput" placeholder="Search cold drinks, snacks, chocolates..." aria-label="Search products">
+        </div>
+
+        <nav class="nav-menu" id="navMenu">
+            <a href="index.html" class="nav-link active">Home</a>
+            <a href="products.html" class="nav-link">Products</a>
+            <a href="products.html#offers" class="nav-link">Offers</a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+            <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+        </div>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-particles">
+        <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+        <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    </div>
+
+    <div class="container hero-content">
+        <div class="hero-text">
+            <div class="hero-badge">
+                <span class="pulse-dot"></span>
+                <span>🎉 Free delivery on orders above ₹299</span>
+            </div>
+            <h1 class="hero-title">
+                Chill Out With<br>
+                <span class="highlight">Ice-Cold</span><br>
+                Refreshments
+            </h1>
+            <p class="hero-subtitle">
+                Discover our premium collection of cold drinks, chocolates, snacks, and dairy products — all at unbeatable prices, delivered fresh to your doorstep.
+            </p>
+            <div class="hero-actions">
+                <a href="products.html" class="btn btn-primary btn-lg">
+                    <i class="fas fa-shopping-bag"></i> Browse Products
+                </a>
+                <a href="#categories" class="btn btn-secondary btn-lg">
+                    <i class="fas fa-th-large"></i> View Categories
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-value">500+</div>
+                    <div class="hero-stat-label">Products</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">50+</div>
+                    <div class="hero-stat-label">Brands</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">10K+</div>
+                    <div class="hero-stat-label">Happy Customers</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="hero-image-container">
+                <div class="hero-glow-ring"></div>
+                <div class="hero-glow-ring"></div>
+                <img src="https://images.unsplash.com/photo-1581636625402-29b2a704ef13?w=500&h=500&fit=crop" alt="Cold Drinks Collection" class="hero-main-image">
+                <div class="floating-card">
+                    <div class="fc-icon green">🧊</div>
+                    <div><strong>Ice Cold</strong><br><small style="color:var(--text-muted)">Fresh & Chilled</small></div>
+                </div>
+                <div class="floating-card">
+                    <div class="fc-icon blue">⚡</div>
+                    <div><strong>30 Min</strong><br><small style="color:var(--text-muted)">Fast Delivery</small></div>
+                </div>
+                <div class="floating-card">
+                    <div class="fc-icon yellow">⭐</div>
+                    <div><strong>4.9 Rating</strong><br><small style="color:var(--text-muted)">Top Rated</small></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ CATEGORIES ============ -->
+<section class="section" id="categories">
+    <div class="container">
+        <div class="section-header">
+            <h2>Shop by Category</h2>
+            <p>Browse our wide range of products by category</p>
+        </div>
+        <div class="categories-grid">
+            <a href="products.html?category=cold-drinks" class="glass-card category-card">
+                <div class="cat-icon">🥤</div>
+                <h3>Cold Drinks</h3>
+                <p>120+ Products</p>
+            </a>
+            <a href="products.html?category=pan" class="glass-card category-card">
+                <div class="cat-icon">🍃</div>
+                <h3>Pan</h3>
+                <p>45+ Products</p>
+            </a>
+            <a href="products.html?category=chocolate" class="glass-card category-card">
+                <div class="cat-icon">🍫</div>
+                <h3>Chocolate</h3>
+                <p>80+ Products</p>
+            </a>
+            <a href="products.html?category=biscuits" class="glass-card category-card">
+                <div class="cat-icon">🍪</div>
+                <h3>Biscuits</h3>
+                <p>65+ Products</p>
+            </a>
+            <a href="products.html?category=dairy" class="glass-card category-card">
+                <div class="cat-icon">🥛</div>
+                <h3>Dairy Products</h3>
+                <p>40+ Products</p>
+            </a>
+            <a href="products.html?category=snacks" class="glass-card category-card">
+                <div class="cat-icon">🍿</div>
+                <h3>Snacks</h3>
+                <p>90+ Products</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ============ TRENDING PRODUCTS ============ -->
+<section class="section" id="trending">
+    <div class="container">
+        <div class="section-header">
+            <h2>Trending Products</h2>
+            <p>Most popular picks loved by our customers</p>
+        </div>
+        <div class="products-grid" id="trendingProducts"></div>
+    </div>
+</section>
+
+<!-- ============ LIMITED TIME OFFERS ============ -->
+<section class="section" id="offers">
+    <div class="container">
+        <div class="offers-banner">
+            <div class="offers-content">
+                <span class="badge badge-discount">🔥 LIMITED TIME</span>
+                <h2>Summer Special<br><span class="text-gradient">Mega Deals</span></h2>
+                <p>Get up to 40% off on all cold drinks and snacks. Hurry, offer ends soon!</p>
+                <div class="offer-timer" id="offerTimer">
+                    <div class="timer-block"><div class="time-value" id="timerDays">02</div><div class="time-label">Days</div></div>
+                    <div class="timer-block"><div class="time-value" id="timerHours">18</div><div class="time-label">Hours</div></div>
+                    <div class="timer-block"><div class="time-value" id="timerMins">45</div><div class="time-label">Minutes</div></div>
+                    <div class="timer-block"><div class="time-value" id="timerSecs">30</div><div class="time-label">Seconds</div></div>
+                </div>
+            </div>
+            <div style="text-align:center;">
+                <a href="products.html#offers" class="btn btn-primary btn-lg">Shop Deals Now <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ BEST SELLERS ============ -->
+<section class="section" id="bestsellers">
+    <div class="container">
+        <div class="section-header">
+            <h2>Best Sellers</h2>
+            <p>Top rated products by our customers</p>
+        </div>
+        <div class="products-grid" id="bestsellerProducts"></div>
+    </div>
+</section>
+
+<!-- ============ BRANDS ============ -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Trusted Brands</h2>
+            <p>We partner with the world's best brands</p>
+        </div>
+        <div class="brands-strip">
+            <span class="brand-logo">Coca-Cola</span>
+            <span class="brand-logo">Pepsi</span>
+            <span class="brand-logo">Sprite</span>
+            <span class="brand-logo">Red Bull</span>
+            <span class="brand-logo">Cadbury</span>
+            <span class="brand-logo">Parle</span>
+            <span class="brand-logo">Amul</span>
+            <span class="brand-logo">Lay's</span>
+        </div>
+    </div>
+</section>
+
+<!-- ============ DELIVERY INFO ============ -->
+<section class="section">
+    <div class="container">
+        <div class="delivery-grid">
+            <div class="glass-card delivery-card">
+                <div class="d-icon">🚀</div>
+                <h3>Fast Delivery</h3>
+                <p>Get your order within 30 minutes</p>
+            </div>
+            <div class="glass-card delivery-card">
+                <div class="d-icon">✅</div>
+                <h3>100% Genuine</h3>
+                <p>All products are authentic & verified</p>
+            </div>
+            <div class="glass-card delivery-card">
+                <div class="d-icon">🔒</div>
+                <h3>Secure Shopping</h3>
+                <p>Your data is safe with us</p>
+            </div>
+            <div class="glass-card delivery-card">
+                <div class="d-icon">💬</div>
+                <h3>24/7 Support</h3>
+                <p>We're here to help anytime</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section" id="testimonials">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Customers Say</h2>
+            <p>Real reviews from our happy customers</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="glass-card testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="quote">Best cold drinks store! The delivery is super fast and products are always fresh. Highly recommended!</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">RK</div>
+                    <div><div class="testimonial-name">Rahul Kumar</div><div class="testimonial-role">Regular Customer</div></div>
+                </div>
+            </div>
+            <div class="glass-card testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="quote">Amazing variety of snacks and chocolates. The prices are really competitive. Love shopping from DrinkMart!</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">PS</div>
+                    <div><div class="testimonial-name">Priya Sharma</div><div class="testimonial-role">Verified Buyer</div></div>
+                </div>
+            </div>
+            <div class="glass-card testimonial-card">
+                <div class="stars">★★★★<span class="star-empty">★</span></div>
+                <p class="quote">The summer deals are incredible! Got 40% off on my favorite cold drinks. Will definitely order again.</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">AV</div>
+                    <div><div class="testimonial-name">Amit Verma</div><div class="testimonial-role">Premium Member</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section class="section">
+    <div class="container">
+        <div class="newsletter">
+            <h2>Stay <span class="text-gradient">Updated</span></h2>
+            <p>Subscribe to get exclusive offers, new arrivals, and discount alerts!</p>
+            <form class="newsletter-form" id="newsletterForm">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer" id="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">🥤</div>
+                    <span>DrinkMart</span>
+                </a>
+                <p>Your one-stop shop for cold drinks, snacks, chocolates, and more. Quality products at the best prices, delivered fast.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="products.html?category=cold-drinks">Cold Drinks</a></li>
+                    <li><a href="products.html?category=chocolate">Chocolate</a></li>
+                    <li><a href="products.html?category=biscuits">Biscuits</a></li>
+                    <li><a href="products.html?category=snacks">Snacks</a></li>
+                    <li><a href="products.html?category=dairy">Dairy Products</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Return Policy</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <div class="footer-contact-item">
+                    <span class="fc-icon"><i class="fas fa-map-marker-alt"></i></span>
+                    <span>DrinkMart Store, 123 Green Valley Road, Sector 45, Noida, Uttar Pradesh - 201301, India</span>
+                </div>
+                <div class="footer-contact-item">
+                    <span class="fc-icon"><i class="fas fa-phone"></i></span>
+                    <span>+91 98765 43210</span>
+                </div>
+                <div class="footer-contact-item">
+                    <span class="fc-icon"><i class="fas fa-envelope"></i></span>
+                    <span>support@drinkmart.com</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 DrinkMart. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Sitemap</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>

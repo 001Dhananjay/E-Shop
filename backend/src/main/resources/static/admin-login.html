@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login — DrinkMart</title>
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+<div class="auth-page">
+    <div class="auth-card glass-card">
+        <div style="text-align:center;margin-bottom:var(--space-xl)"><a href="index.html" class="logo" style="justify-content:center"><div class="logo-icon" style="background:linear-gradient(135deg,var(--danger),var(--warning))">🛡️</div><span>DrinkMart</span></a></div>
+        <h1>Admin Login</h1>
+        <p class="subtitle">Access the admin dashboard</p>
+        <form id="adminLoginForm">
+            <div class="form-group"><label class="form-label" for="adminUser">Admin Username</label><input class="form-input" type="text" id="adminUser" placeholder="admin" required></div>
+            <div class="form-group"><label class="form-label" for="adminPass">Admin Password</label><input class="form-input" type="password" id="adminPass" placeholder="Enter admin password" required></div>
+            <button type="submit" class="btn btn-accent btn-lg" style="width:100%"><i class="fas fa-shield-halved"></i> Admin Sign In</button>
+        </form>
+        <p class="auth-footer" style="margin-top:var(--space-xl)"><a href="login.html"><i class="fas fa-arrow-left"></i> Back to User Login</a></p>
+    </div>
+</div>
+<script src="js/app.js"></script>
+<script>
+document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type=submit]');
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Authenticating...';
+    try {
+        const data = await fetchAPI('/auth/login', { method: 'POST', body: JSON.stringify({ username: document.getElementById('adminUser').value, password: document.getElementById('adminPass').value }) });
+        if (data.data && data.data.roles && data.data.roles.includes('ROLE_ADMIN')) { localStorage.setItem('drinkmart_token', data.data.token); localStorage.setItem('drinkmart_user', JSON.stringify(data.data)); window.location.href = 'admin.html'; }
+        else { alert('Access denied. You are not an admin.'); btn.innerHTML = '<i class="fas fa-shield-halved"></i> Admin Sign In'; }
+    } catch (err) { btn.innerHTML = '<i class="fas fa-shield-halved"></i> Admin Sign In'; alert(err.message || 'Login failed'); }
+});
+</script>
+</body>
+</html>
