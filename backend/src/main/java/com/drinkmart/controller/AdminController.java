@@ -2,6 +2,7 @@ package com.drinkmart.controller;
 
 import com.drinkmart.dto.*;
 import com.drinkmart.service.*;
+import com.drinkmart.entity.AuditLog;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -32,6 +33,7 @@ public class AdminController {
     private final ImageService imageService;
     private final DashboardService dashboardService;
     private final ReviewService reviewService;
+    private final AuditLogService auditLogService;
 
     // ==================== Dashboard ====================
 
@@ -155,6 +157,22 @@ public class AdminController {
     public ResponseEntity<ApiResponse<List<StockResponse>>> getOutOfStockItems() {
         List<StockResponse> items = stockService.getOutOfStockItems();
         return ResponseEntity.ok(ApiResponse.success("Out of stock items retrieved", items));
+    }
+
+    // ==================== Stock Audit Logs ====================
+
+    @GetMapping("/stock/audit-logs")
+    @Operation(summary = "Get all stock audit logs")
+    public ResponseEntity<ApiResponse<List<AuditLog>>> getAllAuditLogs() {
+        List<AuditLog> logs = auditLogService.getAllLogs();
+        return ResponseEntity.ok(ApiResponse.success("Stock audit logs retrieved", logs));
+    }
+
+    @GetMapping("/stock/audit-logs/product/{productId}")
+    @Operation(summary = "Get stock audit logs by product ID")
+    public ResponseEntity<ApiResponse<List<AuditLog>>> getAuditLogsByProduct(@PathVariable Long productId) {
+        List<AuditLog> logs = auditLogService.getLogsByProduct(productId);
+        return ResponseEntity.ok(ApiResponse.success("Stock audit logs for product retrieved", logs));
     }
 
     // ==================== Image Management ====================

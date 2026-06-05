@@ -131,11 +131,23 @@ const Admin = () => {
   return (
     <div className="admin-layout">
       <aside className="admin-sidebar">
+        <div style={{padding:'20px 15px', display:'flex', alignItems:'center', gap:'10px', borderBottom:'1px solid var(--border-color)', marginBottom:'20px'}}>
+          <span style={{fontSize:'24px'}}>🥤</span>
+          <span style={{fontFamily:'var(--font-heading)', fontWeight:800, fontSize:'18px', color:'#fff', letterSpacing:'0.5px'}}>DrinkMart Admin</span>
+        </div>
         <nav className="sidebar-nav">
-          <a href="#" className="active"><i className="fas fa-chart-line"></i> Dashboard</a>
-          <a href="#"><i className="fas fa-box"></i> Products</a>
-          <a href="#"><i className="fas fa-warehouse"></i> Stock</a>
-          <a href="#"><i className="fas fa-tags"></i> Categories</a>
+          <a href="#" className="active" onClick={(e) => e.preventDefault()}>
+            <i className="fas fa-box"></i> Products CRUD
+          </a>
+          <a href="#" onClick={(e) => { e.preventDefault(); navigate('/admin/analytics'); }}>
+            <i className="fas fa-chart-line"></i> Sales Analytics
+          </a>
+          <a href="#" onClick={(e) => { e.preventDefault(); navigate('/admin/pos'); }}>
+            <i className="fas fa-cash-register"></i> Offline POS
+          </a>
+          <a href="#" onClick={(e) => { e.preventDefault(); navigate('/'); }}>
+            <i className="fas fa-shopping-basket"></i> Back to Store
+          </a>
         </nav>
       </aside>
 

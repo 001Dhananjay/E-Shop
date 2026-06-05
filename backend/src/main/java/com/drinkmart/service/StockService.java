@@ -26,6 +26,7 @@ public class StockService {
 
     private final StockManagementRepository stockManagementRepository;
     private final ProductRepository productRepository;
+    private final AuditLogService auditLogService;
     private final EntityMapper mapper;
 
     @Transactional(readOnly = true)
@@ -49,7 +50,15 @@ public class StockService {
                             .build();
                 });
 
-        sm.setAvailableStock(request.getAvailableStock());
+        int prevStock = sm.getAvailableStock();
+        int newStock = request.getAvailableStock();
+
+        // Enforce rule: Stock cannot be reduced manually
+        if (newStock < prevStock) {
+            throw new IllegalArgumentException("Stock cannot be reduced manually. Please use the POS module to sell products.");
+        }
+
+        sm.setAvailableStock(newStock);
         if (request.getLowStockThreshold() != null) {
             sm.setLowStockThreshold(request.getLowStockThreshold());
         }
@@ -57,8 +66,22 @@ public class StockService {
 
         // Sync product.stock field
         Product product = sm.getProduct();
-        product.setStock(request.getAvailableStock());
+        product.setStock(newStock);
         productRepository.save(product);
+
+        // Audit manual restocks
+        int diff = newStock - prevStock;
+        if (diff > 0) {
+            auditLogService.logStockChange(
+                    "RESTOCK",
+                    product.getId(),
+                    product.getProductName(),
+                    diff,
+                    prevStock,
+                    newStock,
+                    "Manual inventory replenishment via Stock updates form."
+            );
+        }
 
         log.info("Stock updated for product '{}': available={}, threshold={}",
                 product.getProductName(), sm.getAvailableStock(), sm.getLowStockThreshold());
@@ -69,6 +92,41 @@ public class StockService {
         }
 
         return mapper.toStockResponse(sm);
+    }
+
+    @Transactional
+    public void deductStockForSale(Long productId, int quantity, String orderNumber) {
+        StockManagement sm = stockManagementRepository.findByProductId(productId)
+                .orElseThrow(() -> new ResourceNotFoundException("Stock record", "productId", productId));
+
+        int prevStock = sm.getAvailableStock();
+        if (prevStock < quantity) {
+            throw new IllegalArgumentException("Insufficient stock for product '" + sm.getProduct().getProductName() + 
+                    "'. Available: " + prevStock + ", Requested: " + quantity);
+        }
+
+        int newStock = prevStock - quantity;
+        sm.setAvailableStock(newStock);
+        stockManagementRepository.save(sm);
+
+        // Sync product.stock field
+        Product product = sm.getProduct();
+        product.setStock(newStock);
+        productRepository.save(product);
+
+        // Create audit log entry
+        auditLogService.logStockChange(
+                "POS_SALE",
+                product.getId(),
+                product.getProductName(),
+                -quantity,
+                prevStock,
+                newStock,
+                "Deducted for POS Sale Order " + orderNumber
+        );
+
+        log.info("Stock reduced via POS sale: Product '{}' (ID: {}), Qty: {}, Remaining: {}",
+                product.getProductName(), productId, quantity, newStock);
     }
 
     @Transactional(readOnly = true)

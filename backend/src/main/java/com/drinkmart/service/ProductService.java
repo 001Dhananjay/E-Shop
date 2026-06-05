@@ -9,6 +9,7 @@ import com.drinkmart.entity.StockManagement;
 import com.drinkmart.exception.ResourceNotFoundException;
 import com.drinkmart.mapper.EntityMapper;
 import com.drinkmart.repository.CategoryRepository;
+import com.drinkmart.repository.OrderItemRepository;
 import com.drinkmart.repository.ProductRepository;
 import com.drinkmart.repository.StockManagementRepository;
 import lombok.RequiredArgsConstructor;
@@ -32,9 +33,12 @@ public class ProductService {
     private final ProductRepository productRepository;
     private final CategoryRepository categoryRepository;
     private final StockManagementRepository stockManagementRepository;
+    private final OrderItemRepository orderItemRepository;
+    private final AuditLogService auditLogService;
     private final EntityMapper mapper;
 
     // ======================== Public Read APIs ========================
+
 
     @Transactional(readOnly = true)
     public Page<ProductResponse> getAllProducts(Pageable pageable) {
@@ -113,22 +117,43 @@ public class ProductService {
         Category category = categoryRepository.findById(request.getCategoryId())
                 .orElseThrow(() -> new ResourceNotFoundException("Category", "id", request.getCategoryId()));
 
+        int prevStock = product.getStock() != null ? product.getStock() : 0;
+        int newStock = request.getStock();
+        if (newStock < prevStock) {
+            throw new IllegalArgumentException("Stock cannot be reduced manually. Please use the POS module to sell products.");
+        }
+
         mapper.updateProductFromRequest(product, request, category);
         product = productRepository.save(product);
 
         // Sync stock management
+        final Product savedProduct = product;
         stockManagementRepository.findByProductId(id).ifPresent(sm -> {
-            sm.setAvailableStock(request.getStock());
+            sm.setAvailableStock(newStock);
             stockManagementRepository.save(sm);
         });
 
-        log.info("Product updated: {} (ID: {})", product.getProductName(), product.getId());
-        return mapper.toProductResponse(product);
+        int diff = newStock - prevStock;
+        if (diff > 0) {
+            auditLogService.logStockChange(
+                    "RESTOCK",
+                    savedProduct.getId(),
+                    savedProduct.getProductName(),
+                    diff,
+                    prevStock,
+                    newStock,
+                    "Manual stock increase via product editing."
+            );
+        }
+
+        log.info("Product updated: {} (ID: {})", savedProduct.getProductName(), savedProduct.getId());
+        return mapper.toProductResponse(savedProduct);
     }
 
     @Transactional
     public void deleteProduct(Long id) {
         Product product = findProductOrThrow(id);
+        orderItemRepository.setProductToNull(id);
         productRepository.delete(product);
         log.info("Product deleted: {} (ID: {})", product.getProductName(), id);
     }

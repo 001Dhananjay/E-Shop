@@ -3,6 +3,8 @@
 @import './assets/css/home.css';
 @import './assets/css/footer.css';
 @import './assets/css/pages.css';
+@import './assets/css/analytics.css';
+@import './assets/css/pos.css';
 
 :root {
   font-family: var(--font-body);
